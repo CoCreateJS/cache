@@ -16,10 +16,10 @@ function fixture() {
 }
 test('file-content patches fetch complete records before cache storage', async () => {
     const f = fixture();
-    await f.fileChange({ method: 'object.update', array: 'files', organization_id: 'org', database: 'dev',
+    await f.fileChange({ method: 'db.object.update', array: 'files', organization_id: 'org', database: 'dev',
         uuid: 'original', object: [{ _id: 'id', $set: { src: 'new contents' } }] });
     assert.equal(f.requests.length, 1);
-    assert.equal(f.requests[0].method, 'object.read');
+    assert.equal(f.requests[0].method, 'db.object.read');
     assert.equal(f.requests[0].object._id, 'id');
     assert.equal(f.requests[0].organization_id, 'org');
     assert.equal(f.requests[0].uuid, undefined);
@@ -28,7 +28,7 @@ test('file-content patches fetch complete records before cache storage', async (
 });
 test('unrelated patches do not trigger file reads or incomplete cache writes', async () => {
     const f = fixture();
-    await f.fileChange({ method: 'object.update', array: 'files', object: [{ _id: 'id', $set: { 'updated.on': 'now', label: 'label' } }] });
+    await f.fileChange({ method: 'db.object.update', array: 'files', object: [{ _id: 'id', $set: { 'updated.on': 'now', label: 'label' } }] });
     assert.equal(f.requests.length, 0);
     assert.equal(f.writes.length, 0);
 });

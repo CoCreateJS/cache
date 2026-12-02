@@ -123,13 +123,13 @@ async function fileChange(data) {
 	for (let i = 0; i < data.object.length; i++) {
 		// console.log('File change: ', data.method, data.object[i].$storage, data.object[i].name, 'isSync: ', data.isSync, data.object.length)
 		const change = data.object[i];
-		if (data.method === 'object.update' && (change.$set || change.$unset)) {
+		if (data.method === 'db.object.update' && (change.$set || change.$unset)) {
 			const paths = [...Object.keys(change.$set || {}), ...Object.keys(change.$unset || {})];
 			if (!paths.some(path => ['src', 'name', 'pathname', 'content-type', 'host'].some(key => path === key || path.startsWith(key + '.')))) continue;
 			try {
 				// Cache storage needs a complete file, not a partial update payload.
 				const result = await socket.send({
-					method: 'object.read', array: data.array, object: { _id: change._id }, sync: true,
+					method: 'db.object.read', array: data.array, object: { _id: change._id }, sync: true,
 					organization_id: data.organization_id, database: data.database,
 					host: data.host, storage: data.storage
 				});
@@ -141,10 +141,10 @@ async function fileChange(data) {
 }
 
 if ("serviceWorker" in navigator) {
-	socket.listen("object.create", (data) => fileChange(data));
-	socket.listen("object.read", (data) => fileChange(data));
-	socket.listen("object.update", (data) => fileChange(data));
-	socket.listen("object.delete", (data) => fileChange(data));
+	socket.listen("db.object.create", (data) => fileChange(data));
+	socket.listen("db.object.read", (data) => fileChange(data));
+	socket.listen("db.object.update", (data) => fileChange(data));
+	socket.listen("db.object.delete", (data) => fileChange(data));
 }
 
 navigator.serviceWorker.addEventListener("message", (event) => {
@@ -160,7 +160,7 @@ navigator.serviceWorker.addEventListener("message", (event) => {
 
 				socket
 					.send({
-						method: "object.read",
+						method: "db.object.read",
 						array: "files",
 						filter: {
 							query: {
