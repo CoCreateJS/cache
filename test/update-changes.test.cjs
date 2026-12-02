@@ -16,12 +16,12 @@ function fixture() {
 }
 test('file-content patches fetch complete records before cache storage', async () => {
     const f = fixture();
-    await f.fileChange({ method: 'db.object.update', array: 'files', organization_id: 'org', database: 'dev',
+    await f.fileChange({ method: 'db.object.update', array: 'files', organizationId: 'org', database: 'dev',
         uuid: 'original', object: [{ _id: 'id', $set: { src: 'new contents' } }] });
     assert.equal(f.requests.length, 1);
     assert.equal(f.requests[0].method, 'db.object.read');
     assert.equal(f.requests[0].object._id, 'id');
-    assert.equal(f.requests[0].organization_id, 'org');
+    assert.equal(f.requests[0].organizationId, 'org');
     assert.equal(f.requests[0].uuid, undefined);
     assert.equal(f.requests[0].sync, true, 'The read listener must not duplicate this cache write');
     assert.equal(f.writes[0], f.file);

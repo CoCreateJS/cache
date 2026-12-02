@@ -63,7 +63,7 @@ function putFile(cacheName, data) {
 				const fileResponse = new Response(source, {
 					headers: {
 						"Content-Type": data["content-type"],
-						organization: data.organization_id,
+						organization: data.organizationId,
 						"Last-Modified": modifiedOn
 					}
 				});
@@ -130,7 +130,7 @@ async function fileChange(data) {
 				// Cache storage needs a complete file, not a partial update payload.
 				const result = await socket.send({
 					method: 'db.object.read', array: data.array, object: { _id: change._id }, sync: true,
-					organization_id: data.organization_id, database: data.database,
+					organizationId: data.organizationId, database: data.database,
 					host: data.host, storage: data.storage
 				});
 				if (result?.success === false || (Array.isArray(result?.error) ? result.error.length : result?.error)) continue;
