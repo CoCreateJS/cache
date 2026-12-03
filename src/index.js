@@ -121,15 +121,15 @@ async function fileChange(data) {
 	if (data.sync) return;
 
 	for (let i = 0; i < data.object.length; i++) {
-		// console.log('File change: ', data.method, data.object[i].$storage, data.object[i].name, 'isSync: ', data.isSync, data.object.length)
+		// console.log('File change: ', data.execute, data.object[i].$storage, data.object[i].name, 'isSync: ', data.isSync, data.object.length)
 		const change = data.object[i];
-		if (data.method === 'db.object.update' && (change.$set || change.$unset)) {
+		if (data.execute === 'db.object.update' && (change.$set || change.$unset)) {
 			const paths = [...Object.keys(change.$set || {}), ...Object.keys(change.$unset || {})];
 			if (!paths.some(path => ['src', 'name', 'pathname', 'content-type', 'host'].some(key => path === key || path.startsWith(key + '.')))) continue;
 			try {
 				// Cache storage needs a complete file, not a partial update payload.
 				const result = await socket.send({
-					method: 'db.object.read', array: data.array, object: { _id: change._id }, sync: true,
+					execute: 'db.object.read', array: data.array, object: { _id: change._id }, sync: true,
 					organizationId: data.organizationId, database: data.database,
 					host: data.host, storage: data.storage
 				});
@@ -160,7 +160,7 @@ navigator.serviceWorker.addEventListener("message", (event) => {
 
 				socket
 					.send({
-						method: "db.object.read",
+						execute: "db.object.read",
 						array: "files",
 						filter: {
 							query: {
