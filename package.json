@@ -26,11 +26,11 @@
   },
   "main": "./src/index.js",
   "dependencies": {
-    "@cocreate/utils": "^3.0.0",
-    "@cocreate/socket": "^4.0.0"
+    "@cocreate/utils": "^3.1.0",
+    "@cocreate/socket": "^4.1.0"
   },
   "devDependencies": {
-    "@cocreate/webpack": "^3.0.0"
+    "@cocreate/webpack": "^3.0.1"
   },
   "allowScripts": {
     "@cocreate/actions@1.21.4": true,
