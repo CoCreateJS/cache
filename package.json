@@ -1,6 +1,6 @@
 {
   "name": "@cocreate/cache",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Browser Cache Storage component for caching and removing web resources, with service-worker message handling and programmatic controls.",
   "author": "CoCreate LLC",
   "license": "AGPL-3.0",
